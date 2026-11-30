@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "styxis-plugin",
-  "description": "Install Styxis MCP plugins for local data quality workflows.",
+  "description": "Install Styxis MCP plugins for local data quality checks and project QA.",
   "owner": {
     "name": "Styxis",
     "url": "https://styxis-io.com"
@@ -71,32 +71,31 @@
       ]
     },
     {
-      "name": "golem",
-      "displayName": "Golem",
-      "description": "Owner-scoped development workflows, Work Packs, QC and evidence using an explicitly reviewed local launcher. Installation grants no project or execution access.",
+      "name": "gargli",
+      "displayName": "Gargli",
+      "description": "Run a project’s existing tests against a checklist. Register checks, submit the current snapshot and inspect case-level results. The operator selects the QA configuration.",
       "author": {
-        "name": "Donggyun Seo",
-        "url": "https://github.com/seadonggyun4/Golem"
+        "name": "Styxis",
+        "url": "https://styxis-io.com"
       },
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/seadonggyun4/Golem.git",
-        "path": "plugins/golem",
+        "url": "https://github.com/seadonggyun4/Gargli.git",
+        "path": "plugins/gargli",
         "ref": "main",
-        "sha": "26c5f1e12f0a16b74b8e58ddc2ff6386dc4f5dac"
+        "sha": "09ef2418e9a3d186996d5f43624e442183d0afe5"
       },
       "strict": true,
-      "homepage": "https://github.com/seadonggyun4/Golem",
-      "version": "0.2.11",
-      "repository": "https://github.com/seadonggyun4/Golem",
-      "license": "PolyForm-Noncommercial-1.0.0",
+      "homepage": "https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md",
+      "version": "0.3.0",
+      "repository": "https://github.com/seadonggyun4/Gargli",
+      "license": "Apache-2.0",
       "category": "development",
       "keywords": [
+        "qa",
+        "testing",
+        "checklist",
         "mcp",
-        "development",
-        "workflow",
-        "work-pack",
-        "evidence",
         "local-first"
       ]
     }

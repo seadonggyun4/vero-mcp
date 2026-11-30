@@ -17,17 +17,17 @@ import validate_metadata as v
 class DesktopAssetTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name); self.plugin = self.root/'plugins/golem'
-        self.entry = {'version': '0.2.8', 'source': {'url': 'https://github.com/example/Golem.git', 'path': 'plugins/golem'}}
-        self.asset = {'url': 'https://github.com/example/Golem/releases/download/golem-plugin-v0.2.8/golem-launcher-0.2.8.mcpb',
-                      'sha256': '0'*64, 'version': '0.2.8', 'manifest_name': 'golem-prepare'}
+        self.root = Path(self.temp.name); self.plugin = self.root/'plugins/sample'
+        self.entry = {'version': '0.2.8', 'source': {'url': 'https://github.com/example/Sample.git', 'path': 'plugins/sample'}}
+        self.asset = {'url': 'https://github.com/example/Sample/releases/download/sample-plugin-v0.2.8/sample-launcher-0.2.8.mcpb',
+                      'sha256': '0'*64, 'version': '0.2.8', 'manifest_name': 'sample-prepare'}
         self.payload = {'LICENSE': b'fixture license', 'assets/icon.png': b'fixture icon', 'scripts/launcher.py': b'# never executed\n'}
         for name, data in self.payload.items():
             path = self.plugin/name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
         (self.plugin/'plugin.json').write_text(json.dumps({'license': 'PolyForm-Noncommercial-1.0.0'}))
         self.pin = {'desktop_asset': self.asset, 'source_file_sha256': {
-            'plugins/golem/'+name: hashlib.sha256(data).hexdigest() for name, data in self.payload.items()}}
-        self.manifest = {'manifest_version': '0.4', 'name': 'golem-prepare', 'version': '0.2.8', 'license': 'PolyForm-Noncommercial-1.0.0',
+            'plugins/sample/'+name: hashlib.sha256(data).hexdigest() for name, data in self.payload.items()}}
+        self.manifest = {'manifest_version': '0.4', 'name': 'sample-prepare', 'version': '0.2.8', 'license': 'PolyForm-Noncommercial-1.0.0',
             'server': {'type': 'python', 'entry_point': 'scripts/launcher.py', 'mcp_config': {'command': 'python3', 'args': [
                 '-I', '-B', '${__dirname}/scripts/launcher.py', 'serve', '--client', 'claude-desktop', '--state', '${user_config.state}']}},
             'user_config': {'state': {'type': 'directory', 'required': True}}}
@@ -50,15 +50,15 @@ class DesktopAssetTests(unittest.TestCase):
         self.assertIsNone(v.desktop_asset(self.entry, {}))
 
     def test_foreign_or_credential_or_unbounded_url_and_pin_rejected(self):
-        for url in ('http://github.com/example/Golem/releases/download/v/a.mcpb',
+        for url in ('http://github.com/example/Sample/releases/download/v/a.mcpb',
                     self.asset['url']+'?token=secret', self.asset['url']+'#fragment',
                     self.asset['url'].replace('github.com/', 'token@github.com/'),
-                    self.asset['url'].replace('/example/Golem/', '/other/Golem/'),
-                    self.asset['url'].replace('/golem-plugin-v0.2.8/', '/%2e%2e/'),
+                    self.asset['url'].replace('/example/Sample/', '/other/Sample/'),
+                    self.asset['url'].replace('/sample-plugin-v0.2.8/', '/%2e%2e/'),
                     self.asset['url'].replace('.mcpb', '.zip')):
             pin = copy.deepcopy(self.pin); pin['desktop_asset']['url'] = url
             with self.subTest(url=url), self.assertRaises(ValueError): v.desktop_asset(self.entry, pin)
-        for key, value in (('sha256', 'a'*40), ('version', '0.2.7'), ('manifest_name', '../golem')):
+        for key, value in (('sha256', 'a'*40), ('version', '0.2.7'), ('manifest_name', '../sample')):
             pin = copy.deepcopy(self.pin); pin['desktop_asset'][key] = value
             with self.subTest(key=key), self.assertRaises(ValueError): v.desktop_asset(self.entry, pin)
 
@@ -94,6 +94,48 @@ class DesktopAssetTests(unittest.TestCase):
             with self.assertRaises(ValueError): v.download_asset(self.asset['url'])
         for url in ('http://github.com/a', 'https://token@github.com/a', 'https://localhost/a', 'https://github.com:443/a'):
             with self.assertRaises(ValueError): v.asset_destination(url)
+
+    def make_gargli_fixture(self):
+        self.entry.update(name='gargli', version='0.3.0')
+        self.entry['source']['path'] = 'plugins/gargli'
+        self.asset.update(manifest_name='gargli', version='0.3.0')
+        self.plugin = self.root/'plugins/gargli'
+        self.plugin.mkdir(parents=True)
+        (self.plugin/'plugin.json').write_text(json.dumps({'license': 'Apache-2.0'}))
+        self.manifest.update(name='gargli', version='0.3.0', license='Apache-2.0',
+                             user_config={'config': {'type': 'file', 'required': True}})
+        self.manifest['server']['mcp_config']['args'] = [
+            '-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
+        self.payload = {}
+        for member, source in v.GARGLI_DESKTOP_SOURCES.items():
+            data = json.dumps(self.manifest).encode() if member == 'manifest.json' else member.encode()
+            path = self.root/source
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            self.payload[member] = data
+            if path.is_relative_to(self.plugin):
+                self.pin['source_file_sha256'][source] = hashlib.sha256(data).hexdigest()
+
+    def test_gargli_self_contained_bundle_is_bound_to_pinned_product_commit(self):
+        self.make_gargli_fixture()
+        v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+        for name in ('gargli/service.py', 'assets/icon.png', 'NOTICE', 'untracked.py'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                v.inspect_desktop(self.archive({name: b'changed'}), self.root, self.entry, self.pin)
+        self.payload.pop('gargli/mcp_tools.py')
+        with self.assertRaises(ValueError):
+            v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+
+    def test_gargli_config_must_be_explicit_even_when_source_matches_bundle(self):
+        self.make_gargli_fixture()
+        original = copy.deepcopy(self.manifest)
+        for field, value in (('user_config', {'config': {'type': 'file', 'required': True, 'default': '/data'}}),
+                             ('server', {'type': 'python', 'entry_point': 'other.py'})):
+            self.manifest = copy.deepcopy(original)
+            self.manifest[field] = value
+            (self.root/v.GARGLI_DESKTOP_SOURCES['manifest.json']).write_text(json.dumps(self.manifest))
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
 
     def test_existing_releases_without_asset_are_unchanged(self):
         catalog = json.loads((ROOT/'.claude-plugin/marketplace.json').read_text())

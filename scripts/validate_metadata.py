@@ -16,6 +16,17 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 ASSET_LIMIT = 2 * 1024 * 1024
 DESKTOP_FILES = {'LICENSE', 'assets/icon.png', 'scripts/launcher.py', 'manifest.json'}
+# Only these paths from the pinned Gargli product commit belong in the Desktop bundle.
+GARGLI_DESKTOP_SOURCES = {
+    'manifest.json': 'packaging/desktop/manifest.json',
+    'scripts/launcher.py': 'packaging/desktop/launcher.py',
+    'assets/icon.png': 'plugins/gargli/assets/icon.png',
+    'LICENSE': 'LICENSE',
+    'NOTICE': 'NOTICE',
+    **{f'gargli/{module}.py': f'gargli/{module}.py' for module in (
+        '__init__', '__main__', 'adapters', 'browser', 'history', 'inputs', 'mcp', 'mcp_tools', 'service'
+    )},
+}
 
 
 def require(condition, message):
@@ -70,23 +81,45 @@ def inspect_desktop(data, root, entry, pin):
     asset = desktop_asset(entry, pin)
     require(asset is not None, 'Desktop asset pin required')
     require(len(data) <= ASSET_LIMIT and hashlib.sha256(data).hexdigest() == asset['sha256'], 'Desktop artifact hash/size mismatch')
+    gargli = entry.get('name') == 'gargli'
+    expected = set(GARGLI_DESKTOP_SOURCES) if gargli else DESKTOP_FILES
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         entries = archive.infolist()
-        require(len(entries) == 4 and {i.filename for i in entries} == DESKTOP_FILES, 'Unexpected Desktop archive inventory')
+        require(len(entries) == len(expected) and {i.filename for i in entries} == expected, 'Unexpected Desktop archive inventory')
         require(sum(i.file_size for i in entries) <= ASSET_LIMIT, 'Desktop expanded size limit')
         for item in entries:
             require(stat.S_ISREG(item.external_attr >> 16) and not item.flag_bits & 1 and item.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED), 'Unsafe Desktop archive entry')
-        plugin = Path(root)/entry['source']['path']
-        for name in DESKTOP_FILES - {'manifest.json'}:
-            path = plugin/name
-            source_pin = pin['source_file_sha256'].get(entry['source']['path']+'/'+name)
-            require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(plugin.resolve()), 'Invalid Desktop source file')
+        root = Path(root).resolve()
+        plugin = root/entry['source']['path']
+        sources = GARGLI_DESKTOP_SOURCES if gargli else {
+            name: entry['source']['path']+'/'+name for name in DESKTOP_FILES - {'manifest.json'}
+        }
+        for name, relative_path in sources.items():
+            path = root/relative_path
+            require(path.is_file() and path.resolve() == path, 'Invalid Desktop source file')
             source_data = path.read_bytes()
-            require(hashlib.sha256(source_data).hexdigest() == source_pin and archive.read(name) == source_data, 'Desktop/source file mismatch: '+name)
+            # Files outside the plugin directory come directly from the verified product commit.
+            if path.is_relative_to(plugin):
+                expected_hash = pin['source_file_sha256'].get(relative_path)
+                require(hashlib.sha256(source_data).hexdigest() == expected_hash, 'Desktop source pin mismatch: '+name)
+            require(archive.read(name) == source_data, 'Desktop/source file mismatch: '+name)
         manifest = json.loads(archive.read('manifest.json'))
     source_manifest = json.loads((plugin/'plugin.json').read_text())
     require(manifest.get('manifest_version') == '0.4' and manifest.get('name') == asset['manifest_name'] and manifest.get('version') == asset['version'], 'Desktop manifest identity mismatch')
     require(source_manifest.get('license') and manifest.get('license') == source_manifest['license'], 'Desktop license mismatch')
+    if gargli:
+        require(asset['manifest_name'] == 'gargli' and manifest['license'] == 'Apache-2.0',
+                'Unexpected Gargli identity or license')
+        require(manifest.get('server') == {
+            'type': 'python', 'entry_point': 'scripts/launcher.py', 'mcp_config': {
+                'command': 'python3',
+                'args': ['-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
+            }}, 'Unexpected Gargli Desktop launcher declaration')
+        config = manifest.get('user_config', {})
+        require(set(config) == {'config'} and config['config'].get('type') == 'file'
+                and config['config'].get('required') is True and 'default' not in config['config']
+                and not config['config'].get('multiple'), 'Explicit Gargli config required')
+        return
     require(manifest.get('server') == {'type': 'python', 'entry_point': 'scripts/launcher.py', 'mcp_config': {'command': 'python3', 'args': ['-I', '-B', '${__dirname}/scripts/launcher.py', 'serve', '--client', 'claude-desktop', '--state', '${user_config.state}']}}, 'Unexpected Desktop launcher declaration')
     config = manifest.get('user_config', {})
     require(set(config) == {'state'} and config['state'].get('type') == 'directory' and config['state'].get('required') is True and 'default' not in config['state'] and not config['state'].get('multiple'), 'Explicit Desktop state required')
@@ -168,7 +201,10 @@ def remote(entries, releases):
             git('init', '--quiet'); git('remote', 'add', 'origin', source['url'])
             git('fetch', '--quiet', '--depth=1', 'origin', source['sha'])
             require(git('rev-parse', 'FETCH_HEAD').decode().strip() == source['sha'], 'Fetched source mismatch')
-            git('sparse-checkout', 'set', '--cone', '--', source['path'])
+            paths = [source['path']]
+            if entry['name'] == 'gargli' and desktop_asset(entry, releases['plugins'][entry['name']]):
+                paths.extend(['gargli', 'packaging/desktop'])
+            git('sparse-checkout', 'set', '--cone', '--', *paths)
             git('checkout', '--quiet', '--detach', 'FETCH_HEAD')
             pin = releases['plugins'][entry['name']]
             inspect_source(folder, entry, pin)

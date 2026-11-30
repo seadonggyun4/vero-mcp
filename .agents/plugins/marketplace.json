@@ -35,13 +35,13 @@
       "category": "Developer Tools"
     },
     {
-      "name": "golem",
+      "name": "gargli",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/seadonggyun4/Golem.git",
-        "path": "./plugins/golem",
+        "url": "https://github.com/seadonggyun4/Gargli.git",
+        "path": "./plugins/gargli",
         "ref": "main",
-        "sha": "26c5f1e12f0a16b74b8e58ddc2ff6386dc4f5dac"
+        "sha": "09ef2418e9a3d186996d5f43624e442183d0afe5"
       },
       "policy": {
         "installation": "AVAILABLE",

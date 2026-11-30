@@ -33,32 +33,30 @@
         "plugins/truthound-core/uv.lock": "4f2034acdac1110a8ff2dc8df087b7fdd7442d870f945f3124e1d0f79e0aeaaa"
       }
     },
-    "golem": {
-      "plugin_version": "0.2.11",
-      "source_url": "https://github.com/seadonggyun4/Golem.git",
-      "source_path": "plugins/golem",
-      "source_sha": "26c5f1e12f0a16b74b8e58ddc2ff6386dc4f5dac",
+    "gargli": {
+      "plugin_version": "0.3.0",
+      "source_url": "https://github.com/seadonggyun4/Gargli.git",
+      "source_path": "plugins/gargli",
+      "source_sha": "09ef2418e9a3d186996d5f43624e442183d0afe5",
       "source_file_sha256": {
-        "plugins/golem/.claude-plugin/plugin.json": "da464b7308d01bee878388e36e83218b1530bfafa2b98d847846dfcbfa1b5bbf",
-        "plugins/golem/.codex-plugin/plugin.json": "5eff46b827ca249d2d0f4cf8c6dfc8d0de40719cd685b773efeed0b78b79c7d0",
-        "plugins/golem/.mcp.json": "24d8e98653ac1fddeb7456b8d88e9789395d93ae28ea420496795a39a6be9d76",
-        "plugins/golem/LICENSE": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5",
-        "plugins/golem/assets/icon.png": "ffae18e4515e38d1b72c3bcfaea5adec1a93fb1edcfe633e7dfea2a1d2091b2a",
-        "plugins/golem/mcp.json": "3ee1ee6b6a6570330b534c23f592cca632bde4a1790ca2e04e4f9d6a95b05505",
-        "plugins/golem/plugin.json": "4d3995423d439d4c8b09664df40b9de49f3696f293e47d3b5bb5f49a3ab7dca7",
-        "plugins/golem/scripts/connection_relay.py": "5ba19ce2d448ac2af55a4a162f2ed59ace3b4d248faa0a8bd5947366053f2f1e",
-        "plugins/golem/scripts/launcher.py": "dd861a0c11bb30a85a718e073cc04e71e4eeb59073f6f9959393c400bfc857fc",
-        "plugins/golem/skills/golem-setup/SKILL.md": "705ea1200573704c8ab4f4c01175abeda29373a7bd95ea147771e532387bab4a",
-        "plugins/golem/skills/golem-setup/agents/openai.yaml": "bd94d24a464210f58ab37aaf2fbc794db6398a437756d2b67ef3882866dbff82",
-        "plugins/golem/skills/golem-work/SKILL.md": "ba5651a86f5c3ae7f623fb3733638e619d130d3666b56648af00283850f6b5d9",
-        "plugins/golem/skills/golem-work/agents/openai.yaml": "17259cb60a6f3cbed6dcee6b2a6e3da146d5ad1a6cf095b15bdebf6898489079",
-        "plugins/golem/skills/golem-work/references/profiles.md": "604d30b56a94785f4dcb2d8cc819d1f4126004b839835c6bcbf3db02a8db8ab9"
+        "plugins/gargli/.claude-plugin/plugin.json": "32cfd6d9d5aa64edc0a3de7f4afc3062d2909a314c0b7fb5ec85593307a445c5",
+        "plugins/gargli/.codex-plugin/plugin.json": "ad630090e447cae60a97bbb4b08523768959f29a2c4694e689b4f09f95400e8c",
+        "plugins/gargli/.mcp.json": "36d2ebbb457d9de2a38a77a396a9f022c6308801ea544a7e881c4d74d1e83705",
+        "plugins/gargli/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "plugins/gargli/NOTICE": "eff7e4334b999c794e84e1bc88f58ef26fd062aced1b7aa5b1fe09737dbe1b4a",
+        "plugins/gargli/assets/icon.png": "c34314ad95d97656b6f13f6ecb4eb94ee3043f3a2ef60f2e2395d4a700b67b0f",
+        "plugins/gargli/mcp.json": "703ec496ba2fb985a33e32903161a3f71538ab46383e899addd5c880913013d1",
+        "plugins/gargli/plugin.json": "8d2c868f50d89ee04c23e1931da249dea5f15f18ab1cc372fd1f5f1ddf92d1d3",
+        "plugins/gargli/pyproject.toml": "71ff0289f12fe9cdd9ea0b51a258c5a46144371bcd42fa02df599f333d34619f",
+        "plugins/gargli/scripts/launcher.py": "17bb1da0ff7d6e1d017aada02dd8f011a563f0b3c6e26181c80585eaee633df2",
+        "plugins/gargli/skills/gargli-setup/SKILL.md": "910122892aa9bf0feed94c196eec59f5dead22f2bf0e2d716d772f2c01fc6fb3",
+        "plugins/gargli/uv.lock": "adb647e99ebd54687ca90b4d1161eb71019ccea9d0664c1a2e9ec8cedf16b694"
       },
       "desktop_asset": {
-        "url": "https://github.com/seadonggyun4/Golem/releases/download/golem-plugin-v0.2.11/golem-launcher-0.2.11.mcpb",
-        "sha256": "3148931ce2a1874d29f4cef7edb0f7f5406d1ea5af99b832bf3f07184d1fa17e",
-        "version": "0.2.11",
-        "manifest_name": "golem-prepare"
+        "url": "https://github.com/seadonggyun4/Gargli/releases/download/v0.3.0/gargli-0.3.0.mcpb",
+        "sha256": "7405fd1a57935cb4a5012054af9c1031cf5674b5fe972415df76e4d5ac5f2db2",
+        "version": "0.3.0",
+        "manifest_name": "gargli"
       }
     }
   }

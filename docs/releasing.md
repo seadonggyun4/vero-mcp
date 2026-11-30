@@ -14,11 +14,11 @@ GitHub About과 README 배너는 사용자의 명시적인 요청 없이 수정�
 
 일반 사용자용 카탈로그와 설치 안내는 이 저장소에서만 제공합니다. 제품 저장소는 플러그인 패키지와 테스트를 소유하며, 클라이언트 설치 테스트에는 임시 개발 카탈로그를 생성합니다. 기존 등록 사용자에게 필요한 빈 호환 표식은 유지할 수 있지만 새 플러그인 배포 항목을 추가하지 않습니다.
 
-MCP 수정은 제품 패키지만 게시하고 끝내지 않습니다. Truthound는 PyPI 게시 후 Local·Core 플러그인의 버전·고정 의존성·lock·해시를 갱신합니다. Golem은 launcher 패키지와 별도 Desktop artifact를 고정합니다. 두 카탈로그는 제품별 같은 공개 source SHA를 사용합니다. 한·영 설치 안내를 정리하고 CI 통과, 공개 게시, 실제 Codex·Claude Code 업데이트 설치와 필요한 Desktop 확장 검증까지 완료합니다. 사용자 설치 진입점은 항상 이 카탈로그의 README Install 섹션입니다.
+MCP 수정은 제품 패키지만 게시하고 끝내지 않습니다. Truthound는 PyPI 게시 후 Local·Core 플러그인의 버전·고정 의존성·lock·해시를 갱신합니다. 두 카탈로그는 제품별 같은 공개 source SHA를 사용합니다. 한·영 설치 안내를 정리하고 CI 통과, 공개 게시, 실제 Codex·Claude Code 업데이트 설치와 필요한 Desktop 확장 검증까지 완료합니다. 사용자 설치 진입점은 항상 이 카탈로그의 README Install 섹션입니다.
 
-## Golem candidate
+## 신규 플러그인 등록 후보
 
-Golem 0.2.11은 공개 source와 전체 plugin inventory를 대조해 등록했습니다. 아래 절차는 다음 **신규 제품 등록 후보**에도 재사용할 수 있습니다. `register_plugin.py`는 이미 등록된 이름의 덮어쓰기·다운그레이드를 거부합니다. 기존 제품 업데이트는 새 공개 source/artifact를 검토하고 두 catalog와 release pin을 함께 갱신합니다.
+`register_plugin.py`는 이미 등록된 이름의 덮어쓰기·다운그레이드를 거부합니다. 기존 제품 업데이트는 새 공개 source/artifact를 검토하고 두 catalog와 release pin을 함께 갱신합니다.
 
 1. owner-private 위치에 `UNPUBLISHED_CANDIDATE` JSON을 준비합니다. `entry`에는 Claude catalog 필드와 source의 URL·path·ref만 기록하고, 공개 전 `sha`를 만들지 않습니다. `source_file_sha256`에는 plugin 전체 파일을 고정합니다. 로컬 검사는 서버·설치·Work를 실행하지 않습니다. `--source-tree`에는 Git 소스 파일만 담긴 깨끗한 추출본을 사용하며 `__pycache__` 등 추가 파일도 거부됩니다.
 
@@ -34,7 +34,7 @@ python3 scripts/register_plugin.py --candidate /absolute/path/to/candidate.json 
 python3 scripts/register_plugin.py --candidate /absolute/path/to/candidate.json --source-sha PUBLISHED_40_CHARACTER_SHA --apply
 ```
 
-3. Desktop MCPB를 제공한다면 먼저 같은 제품의 GitHub Release에 artifact를 게시하고 다음 metadata를 고정합니다. Golem은 `golem-plugin-v0.2.11/golem-launcher-0.2.11.mcpb`를 사용하며 전체 SHA는 `release.json`이 기준입니다.
+3. Desktop MCPB를 제공한다면 먼저 같은 제품의 GitHub Release에 artifact를 게시하고 다음 metadata를 고정합니다.
 
 ```json
 "desktop_asset": {
@@ -45,7 +45,7 @@ python3 scripts/register_plugin.py --candidate /absolute/path/to/candidate.json 
 }
 ```
 
-현재 Desktop validator는 launcher-only Golem 형식에 한정됩니다. 같은 source GitHub repo의 HTTPS release URL, 다운로드·팽창 각 2MiB 한도, 정규 파일 4개(`manifest.json`, `LICENSE`, `assets/icon.png`, `scripts/launcher.py`), archive hash와 고정 source bytes, manifest identity/license·정확한 Desktop launcher 선언을 검사합니다. 임의 ZIP을 추출하거나 실행하지 않습니다. 다른 제품 형식은 검증 계약을 별도로 추가해야 하며 이 검사를 우회하지 않습니다.
+Desktop validator는 launcher-only MCPB와 Gargli의 독립 Python MCPB를 지원합니다. launcher-only 형식은 같은 source GitHub repo의 HTTPS release URL, 다운로드·팽창 각 2MiB 한도, 정규 파일 4개(`manifest.json`, `LICENSE`, `assets/icon.png`, `scripts/launcher.py`), archive hash와 고정 source bytes, manifest identity/license·정확한 Desktop launcher 선언을 검사합니다. 임의 ZIP을 추출하거나 실행하지 않습니다. Gargli는 같은 크기 한도에서 14개 파일(원본 manifest·launcher·아이콘·LICENSE·NOTICE와 Python 모듈 9개)의 경로·내용을 고정 커밋과 직접 대조합니다. 정확한 Python 진입점과 기본값 없는 필수 설정 파일 하나도 검사합니다. [Gargli 제품 소스](https://github.com/seadonggyun4/Gargli)
 
 4. 두 active catalog와 release.json의 diff·기존 제품 pin 보존을 확인하고 전체 검사를 통과한 뒤 별도 commit/push로 게시합니다. 완료된 후보 원본은 private 검토 기록으로 보존하고 public tree에는 미게시 후보를 남기지 않습니다.
 5. 기존 설치를 보존한 상태에서 새 identity·launcher·권한의 정확한 전환안을 검토합니다. client별 검증본 하나만 유지하고 설치·도구 노출·실제 호출을 각각 기록합니다. 공개 게시나 artifact hash 일치를 실제 client E2E 성공으로 표시하지 않습니다.
