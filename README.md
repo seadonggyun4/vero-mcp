@@ -1,14 +1,11 @@
 <!--
-README BANNER LOCK / 배너 유지 규칙:
-아래 Styxis 배너는 사용자가 지정한 필수 배너입니다.
-사용자의 명시적인 요청 없이 제거, 교체, 숨김 처리하거나 Markdown 주석으로 감싸지 마세요.
-Preserve this visible banner and its asset unless the user explicitly requests a change.
+사용자 요청으로 배너를 주석 처리했습니다. 명시적인 요청 없이 표시·교체하지 마세요.
+![Project banner](assets/Styxis-banner3.png)
 -->
-![Styxis — Software Sworn to Truth](assets/Styxis-banner3.png)
 
-# Styxis Plugin Marketplace
+# Vero MCP Marketplace
 
-스틱시스 자산의 MCP 플러그인을 등록하고 검증된 소스로 설치하는 Claude Code·Codex 배포 카탈로그입니다. 각 제품 저장소가 MCP 서버·도구·권한·런타임 테스트를 관리합니다.
+MCP 플러그인을 등록하고 검증된 소스로 설치하는 Claude Code·Codex 배포 카탈로그입니다. 각 제품 저장소가 MCP 서버·도구·권한·런타임 테스트를 관리합니다.
 
 ## Plugins
 
@@ -18,41 +15,43 @@ Preserve this visible banner and its asset unless the user explicitly requests a
 | Truthound Core | 명시적 검증·프로파일링·PII 및 드리프트·마스킹·스키마 작업. MCP 지원 범위는 부분적입니다 | [Core 설치·권한](https://www.truthound-docs.tech/guides/mcp/#core-installation) |
 | Gargli | 프로젝트의 기존 테스트로 체크리스트를 검수하고 항목별 결과와 수정 근거를 반환합니다 | [QA 설정·도구](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md) |
 
-<!-- MCP release maintenance: Always update the Styxis Local/Core plugin pins and locks, synchronize English/Korean installation docs, pass required CI, publish, and verify actual client updates. Styxis is the sole user-facing installation entry point, including Claude Desktop bundle links. MCP 변경 후 플러그인 반영·한영 문서 정리·검증·배포·실제 업데이트 설치를 모두 완료한다. -->
+<!-- MCP release maintenance: Always update the Vero MCP Local/Core plugin pins and locks, synchronize English/Korean installation docs, pass required CI, publish, and verify actual client updates. Vero MCP is the sole user-facing installation entry point, including Claude Desktop bundle links. MCP 변경 후 플러그인 반영·한영 문서 정리·검증·배포·실제 업데이트 설치를 모두 완료한다. -->
 
 ## Install
 
-사용할 클라이언트에 Styxis 마켓플레이스를 한 번 등록한 뒤, 아래 설치 명령 중 원하는 제품의 한 줄만 실행하세요. [English installation guide](docs/install.en.md)
+사용할 클라이언트에 Vero MCP 마켓플레이스를 한 번 등록한 뒤, 아래 설치 명령 중 원하는 제품의 한 줄만 실행하세요. [English installation guide](docs/install.en.md)
+
+카탈로그 이름이 변경된 기존 사용자도 위 저장소를 새로 등록한 뒤 사용 중인 플러그인을 설치하세요. 동일한 MCP가 두 번 연결되지 않도록 기존 설치 항목을 확인하고, 제품별 데이터 승인·프로젝트 설정을 보존하세요.
 
 ### Claude Code
 
 Git 하위 디렉터리 플러그인을 지원하는 Claude Code와 Git이 필요합니다. Truthound는 `uv`와 Python 3.11–3.13을 사용합니다.
 
 ```bash
-claude plugin marketplace add seadonggyun4/styxis-plugin
-claude plugin install truthound@styxis-plugin
+claude plugin marketplace add seadonggyun4/vero-mcp
+claude plugin install truthound@vero-mcp
 # 또는
-claude plugin install truthound-core@styxis-plugin
+claude plugin install truthound-core@vero-mcp
 ```
 
 ### Codex
 
 ```bash
-codex plugin marketplace add seadonggyun4/styxis-plugin
-codex plugin add truthound@styxis-plugin
+codex plugin marketplace add seadonggyun4/vero-mcp
+codex plugin add truthound@vero-mcp
 # 또는
-codex plugin add truthound-core@styxis-plugin
+codex plugin add truthound-core@vero-mcp
 # 프로젝트 QA용
-codex plugin add gargli@styxis-plugin
+codex plugin add gargli@vero-mcp
 ```
 
-Codex CLI의 plugin marketplace 명령을 지원하는 버전이 필요합니다. 설치 검증은 Claude Code 2.1.196, Codex CLI 0.141.0에서 수행합니다. 기존 카탈로그는 Claude의 `claude plugin marketplace update styxis-plugin`, Codex의 `codex plugin marketplace upgrade styxis-plugin`으로 갱신합니다.
+Codex CLI의 plugin marketplace 명령을 지원하는 버전이 필요합니다. 설치 검증은 Claude Code 2.1.196, Codex CLI 0.141.0에서 수행합니다. 기존 카탈로그는 Claude의 `claude plugin marketplace update vero-mcp`, Codex의 `codex plugin marketplace upgrade vero-mcp`으로 갱신합니다.
 
 Gargli는 Git, uv, Python 3.11 이상이 필요합니다. 설치 후 `gargli-setup`에서 검토한 프로젝트의 `gargli.json`을 선택하고 연결을 갱신하세요. 설정에는 테스트 명령과 작업 범위가 들어 있습니다. 대화에서 `gargli_register`(체크리스트 등록), `gargli_submit`(검수), `gargli_status`(결과 조회)를 사용할 수 있습니다.
 
-Codex에서 Gargli를 업데이트하려면 `codex plugin marketplace upgrade styxis-plugin` 다음에 `codex plugin add gargli@styxis-plugin`을 실행하세요. 0.4.0에서는 화면 검사가 제공한 차이 영역과 유지해야 할 통과 항목을 에이전트가 같은 대화에서 받을 수 있습니다. [수정·재검수 안내](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md#read-a-repair-response)
+Codex에서 Gargli를 업데이트하려면 `codex plugin marketplace upgrade vero-mcp` 다음에 `codex plugin add gargli@vero-mcp`을 실행하세요. 0.4.0에서는 화면 검사가 제공한 차이 영역과 유지해야 할 통과 항목을 에이전트가 같은 대화에서 받을 수 있습니다. [수정·재검수 안내](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md#read-a-repair-response)
 
-Truthound는 카탈로그 갱신 후 이미 사용하는 프로파일만 업데이트하세요. Claude Code는 `claude plugin update truthound@styxis-plugin` 또는 `claude plugin update truthound-core@styxis-plugin`, Codex는 `codex plugin add truthound@styxis-plugin` 또는 `codex plugin add truthound-core@styxis-plugin`을 실행합니다. 클라이언트를 재시작하거나 재연결한 뒤 설치 버전·도구 목록·승인된 합성 파일 호출을 확인합니다. 기존 데이터 권한은 유지합니다.
+Truthound는 카탈로그 갱신 후 이미 사용하는 프로파일만 업데이트하세요. Claude Code는 `claude plugin update truthound@vero-mcp` 또는 `claude plugin update truthound-core@vero-mcp`, Codex는 `codex plugin add truthound@vero-mcp` 또는 `codex plugin add truthound-core@vero-mcp`을 실행합니다. 클라이언트를 재시작하거나 재연결한 뒤 설치 버전·도구 목록·승인된 합성 파일 호출을 확인합니다. 기존 데이터 권한은 유지합니다.
 
 Truthound 설치 후 해당 프로파일의 setup 스킬에서 접근할 디렉터리를 명시적으로 승인합니다. **설치만으로 데이터 접근 권한이 부여되지는 않습니다.** 개인정보 검사는 표본 기반이며 누락 가능성이 있습니다. Core의 작업공간·운영자 승인 저장소·민감 결과 접근은 각각 별도 승인 항목이며 변경 뒤 재연결해야 합니다. 자세한 권한·기능·제한은 제품 문서에서 관리합니다.
 
@@ -70,7 +69,7 @@ Gargli는 [0.4.0 Desktop 확장](https://github.com/seadonggyun4/Gargli/releases
 - `scripts/`: 카탈로그·릴리스 일치와 원격 플러그인 manifest 검증.
 - `docs/releasing.md`: 플러그인 추가·업데이트 절차.
 
-설치 카탈로그는 Styxis에서 관리합니다. 플러그인 코드와 테스트는 각 제품 저장소에 있습니다.
+설치 카탈로그는 Vero MCP에서 관리합니다. 플러그인 코드와 테스트는 각 제품 저장소에 있습니다.
 
 ## Verify
 

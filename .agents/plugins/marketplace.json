@@ -1,7 +1,7 @@
 {
-  "name": "styxis-plugin",
+  "name": "vero-mcp",
   "interface": {
-    "displayName": "Styxis Plugins"
+    "displayName": "Vero MCP"
   },
   "plugins": [
     {

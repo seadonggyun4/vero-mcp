@@ -1,10 +1,10 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "styxis-plugin",
-  "description": "Install Styxis MCP plugins for local data quality checks and project QA.",
+  "name": "vero-mcp",
+  "description": "Install MCP plugins for local data quality checks and project QA.",
   "owner": {
-    "name": "Styxis",
-    "url": "https://styxis-io.com"
+    "name": "Donggyun Seo",
+    "url": "https://github.com/seadonggyun4"
   },
   "plugins": [
     {
@@ -12,8 +12,8 @@
       "displayName": "Truthound Local",
       "description": "Truthound is a local-first data quality and validation tool for AI agents. Validate CSV/Parquet missing values and duplicate rows, profile columns, and scan sampled PII in approved directories without uploading raw values. 승인한 로컬 데이터의 결측·중복 검사, 프로파일링, 개인정보 표본 탐지.",
       "author": {
-        "name": "Styxis",
-        "url": "https://styxis-io.com"
+        "name": "Donggyun Seo",
+        "url": "https://github.com/seadonggyun4"
       },
       "source": {
         "source": "git-subdir",
@@ -44,8 +44,8 @@
       "displayName": "Truthound Core",
       "description": "Truthound Core MCP: explicit validation, profiling, sampled PII, drift, masking and schema workflows. Separate data, workspace, operator-control and sensitive-result grants; installation grants no data access. MCP coverage is partial.",
       "author": {
-        "name": "Styxis",
-        "url": "https://styxis-io.com"
+        "name": "Donggyun Seo",
+        "url": "https://github.com/seadonggyun4"
       },
       "source": {
         "source": "git-subdir",
@@ -75,8 +75,8 @@
       "displayName": "Gargli",
       "description": "Run a project’s existing tests against a checklist. Register checks, submit the current snapshot and inspect case-level results. The operator selects the QA configuration.",
       "author": {
-        "name": "Styxis",
-        "url": "https://styxis-io.com"
+        "name": "Donggyun Seo",
+        "url": "https://github.com/seadonggyun4"
       },
       "source": {
         "source": "git-subdir",

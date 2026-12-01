@@ -133,7 +133,7 @@ def inspect_desktop(data, root, entry, pin):
 
 
 def validate(manifest, releases):
-    require(manifest.get('name') == 'styxis-plugin', 'Unexpected catalog name')
+    require(manifest.get('name') == 'vero-mcp', 'Unexpected catalog name')
     entries = manifest.get('plugins')
     require(isinstance(entries, list) and entries, 'Plugins required')
     names = [p.get('name') for p in entries]
@@ -167,7 +167,7 @@ def validate(manifest, releases):
 
 
 def validate_codex(catalog, entries):
-    require(catalog.get('name') == 'styxis-plugin', 'Unexpected Codex catalog name')
+    require(catalog.get('name') == 'vero-mcp', 'Unexpected Codex catalog name')
     rows = catalog.get('plugins', [])
     require(len(rows) == len(entries) and {r['name'] for r in rows} == {r['name'] for r in entries}, 'Client catalog inventory mismatch')
     for row in rows:
@@ -202,7 +202,7 @@ def inspect_source(root, entry, pin):
 def remote(entries, releases):
     for entry in entries:
         source = entry['source']
-        with tempfile.TemporaryDirectory(prefix='styxis-catalog-') as folder:
+        with tempfile.TemporaryDirectory(prefix='vero-mcp-catalog-') as folder:
             def git(*args):
                 return subprocess.check_output(['git', '-C', folder, *args], timeout=120, stderr=subprocess.PIPE)
             git('init', '--quiet'); git('remote', 'add', 'origin', source['url'])

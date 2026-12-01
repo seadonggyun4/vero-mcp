@@ -108,7 +108,7 @@ def promote(root, data, sha, apply=False):
     entries = v.validate(claude, releases); v.validate_codex(codex, entries)
     v.require(entry['name'] not in releases['plugins'], 'Plugin already registered; explicit release update required')
     # Verify exact remote source even for dry runs; local inspection cannot promote.
-    with tempfile.TemporaryDirectory(prefix='styxis-registration-') as folder:
+    with tempfile.TemporaryDirectory(prefix='vero-mcp-registration-') as folder:
         fetch(data, sha, folder)
     claude['plugins'].append(entry)
     codex_source = dict(entry['source']); codex_source['path'] = './'+codex_source['path']

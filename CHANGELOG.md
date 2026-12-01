@@ -1,14 +1,19 @@
 # Changelog
 
+## 2026-12-01 — Vero MCP
+
+- Renamed the marketplace to `vero-mcp` and updated installation commands, metadata and documentation.
+- Preserved the user-provided banner asset and commented out its README display.
+
 ## Gargli 0.4.0
 
-- Updated the Styxis Codex installation and Claude Desktop bundle for Gargli's visual repair guidance, protected passing cases and bounded retries.
+- Updated the Vero MCP Codex installation and Claude Desktop bundle for Gargli's visual repair guidance, protected passing cases and bounded retries.
 - Codex 설치본과 Claude Desktop 번들을 갱신했습니다. 화면 검사의 위치 근거와 통과 항목을 에이전트가 받아 같은 체크리스트로 재검수합니다.
 
 ## Gargli 0.3.0
 
 - Added Gargli project QA to the Codex and Claude Code catalogs and the Claude Desktop installation guide. The Desktop bundle is verified against the same pinned product commit.
-- Gargli의 프로젝트 체크리스트 등록·검수·결과 조회 설치 경로를 Styxis에 통합했습니다.
+- Gargli의 프로젝트 체크리스트 등록·검수·결과 조회 설치 경로를 Vero MCP에 통합했습니다.
 
 ## 2026-11-09 — Catalog tooling
 
@@ -33,8 +38,8 @@
 ## 2026-11-05
 
 - Truthound Local 0.1.8 · Core 0.2.3을 공개 PyPI 3.3.2 기반의 고정 소스와 해시로 등록했습니다.
-- Claude Desktop의 아이콘·도구 스키마 수정 배포와 한·영 설치 안내를 연결했습니다. 모든 MCP 업데이트는 Styxis 플러그인 반영, 문서 정리, 검증과 배포를 함께 진행합니다.
-- Registered Local 0.1.8 and Core 0.2.3 with pinned sources and hashes for published PyPI 3.3.2. Linked the separate Desktop repair and bilingual installation guides; all MCP updates must flow through Styxis with documentation, verification and release.
+- Claude Desktop의 아이콘·도구 스키마 수정 배포와 한·영 설치 안내를 연결했습니다. 모든 MCP 업데이트는 Vero MCP 플러그인 반영, 문서 정리, 검증과 배포를 함께 진행합니다.
+- Registered Local 0.1.8 and Core 0.2.3 with pinned sources and hashes for published PyPI 3.3.2. Linked the separate Desktop repair and bilingual installation guides; all MCP updates must flow through Vero MCP with documentation, verification and release.
 
 ## 2026-11-03
 
