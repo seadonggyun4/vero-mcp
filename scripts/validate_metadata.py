@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSET_LIMIT = 2 * 1024 * 1024
 DESKTOP_FILES = {'LICENSE', 'assets/icon.png', 'scripts/launcher.py', 'manifest.json'}
 # Only these paths from the pinned Gargli product commit belong in the Desktop bundle.
-GARGLI_DESKTOP_SOURCES = {
+GARGLI_030_DESKTOP_SOURCES = {
     'manifest.json': 'packaging/desktop/manifest.json',
     'scripts/launcher.py': 'packaging/desktop/launcher.py',
     'assets/icon.png': 'plugins/gargli/assets/icon.png',
@@ -25,6 +25,12 @@ GARGLI_DESKTOP_SOURCES = {
     'NOTICE': 'NOTICE',
     **{f'gargli/{module}.py': f'gargli/{module}.py' for module in (
         '__init__', '__main__', 'adapters', 'browser', 'history', 'inputs', 'mcp', 'mcp_tools', 'service'
+    )},
+}
+GARGLI_DESKTOP_SOURCES = {
+    **GARGLI_030_DESKTOP_SOURCES,
+    **{f'gargli/{module}.py': f'gargli/{module}.py' for module in (
+        'checkpoints', 'codex_hook', 'guidance', 'png', 'progress', 'visual'
     )},
 }
 
@@ -82,7 +88,8 @@ def inspect_desktop(data, root, entry, pin):
     require(asset is not None, 'Desktop asset pin required')
     require(len(data) <= ASSET_LIMIT and hashlib.sha256(data).hexdigest() == asset['sha256'], 'Desktop artifact hash/size mismatch')
     gargli = entry.get('name') == 'gargli'
-    expected = set(GARGLI_DESKTOP_SOURCES) if gargli else DESKTOP_FILES
+    gargli_sources = GARGLI_030_DESKTOP_SOURCES if asset['version'] == '0.3.0' else GARGLI_DESKTOP_SOURCES
+    expected = set(gargli_sources) if gargli else DESKTOP_FILES
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         entries = archive.infolist()
         require(len(entries) == len(expected) and {i.filename for i in entries} == expected, 'Unexpected Desktop archive inventory')
@@ -91,7 +98,7 @@ def inspect_desktop(data, root, entry, pin):
             require(stat.S_ISREG(item.external_attr >> 16) and not item.flag_bits & 1 and item.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED), 'Unsafe Desktop archive entry')
         root = Path(root).resolve()
         plugin = root/entry['source']['path']
-        sources = GARGLI_DESKTOP_SOURCES if gargli else {
+        sources = gargli_sources if gargli else {
             name: entry['source']['path']+'/'+name for name in DESKTOP_FILES - {'manifest.json'}
         }
         for name, relative_path in sources.items():

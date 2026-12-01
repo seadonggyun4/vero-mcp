@@ -1,5 +1,10 @@
 # Changelog
 
+## Gargli 0.4.0
+
+- Updated the Styxis Codex installation and Claude Desktop bundle for Gargli's visual repair guidance, protected passing cases and bounded retries.
+- Codex 설치본과 Claude Desktop 번들을 갱신했습니다. 화면 검사의 위치 근거와 통과 항목을 에이전트가 받아 같은 체크리스트로 재검수합니다.
+
 ## Gargli 0.3.0
 
 - Added Gargli project QA to the Codex and Claude Code catalogs and the Claude Desktop installation guide. The Desktop bundle is verified against the same pinned product commit.

@@ -17,6 +17,10 @@ codex plugin add truthound-core@styxis-plugin
 codex plugin add gargli@styxis-plugin
 ```
 
+Gargli requires Git, uv and Python 3.11 or later. Use `gargli-setup` to select the reviewed configuration, then reconnect. The three tools are `gargli_register` (checklist), `gargli_submit` (run the configured checks) and `gargli_status` (result).
+
+To update Gargli on Codex, run `codex plugin marketplace upgrade styxis-plugin` followed by `codex plugin add gargli@styxis-plugin`. Version 0.4.0 can return the screen regions identified by visual checks and the passing cases to preserve during the next edit. [Using repair guidance](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md#read-a-repair-response)
+
 ## Claude Code
 
 ```bash
@@ -24,13 +28,7 @@ claude plugin marketplace add seadonggyun4/styxis-plugin
 claude plugin install truthound@styxis-plugin
 # Or:
 claude plugin install truthound-core@styxis-plugin
-# For project QA:
-claude plugin install gargli@styxis-plugin
 ```
-
-For Gargli, install Git, uv and Python 3.11 or later. Use `gargli-setup` to select the reviewed config, then reconnect. The three tools are `gargli_register` (checklist), `gargli_submit` (run the configured checks) and `gargli_status` (result).
-
-To update Gargli, refresh the marketplace and run `claude plugin update gargli@styxis-plugin` or `codex plugin add gargli@styxis-plugin` in the matching client.
 
 Truthound requires Git and a plugin-capable client. Truthound needs uv and Python 3.11–3.13. For updates, refresh the marketplace with `codex plugin marketplace upgrade styxis-plugin` or `claude plugin marketplace update styxis-plugin`, then update only the profiles you already use. In Claude Code, run `claude plugin update truthound@styxis-plugin` or `claude plugin update truthound-core@styxis-plugin`. In Codex, run `codex plugin add truthound@styxis-plugin` or `codex plugin add truthound-core@styxis-plugin`. Reconnect and confirm the installed version and a permitted synthetic-data call.
 
@@ -38,6 +36,6 @@ Truthound requires Git and a plugin-capable client. Truthound needs uv and Pytho
 
 This is separate from Claude Code. Download `truthound-3.3.4.mcpb` for Local or `truthound-3.3.4-core.mcpb` for Core from the [Truthound 3.3.4 release](https://github.com/seadonggyun4/Truthound/releases/tag/v3.3.4) and open it in Desktop, then approve an existing persistent data directory. The two extensions have distinct IDs and compact icons. Restart Desktop after updating and verify both the tool list and an actual synthetic-data call. Keep Codex and Claude Code installed.
 
-For Gargli, open the [0.3.0 Desktop extension](https://github.com/seadonggyun4/Gargli/releases/download/v0.3.0/gargli-0.3.0.mcpb) and choose the reviewed `gargli.json` file. The bundle requires macOS and Python 3.11 or later. The agent needs its own editing tools to repair code.
+For Gargli, open the [0.4.0 Desktop extension](https://github.com/seadonggyun4/Gargli/releases/download/v0.4.0/gargli-0.4.0.mcpb) and choose the reviewed `gargli.json` file. The bundle requires macOS and Python 3.11 or later. The agent needs its own editing tools to repair code.
 
 Installing Truthound alone grants no data access. Existing permissions must not be expanded during an update. Workspace writes, operator control and sensitive results require separate approval. PII findings are sampled estimates; full Core parity through MCP is not verified. See the [product guide](https://www.truthound-docs.tech/en/guides/mcp/) for permissions and limitations.

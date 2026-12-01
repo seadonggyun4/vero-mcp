@@ -95,19 +95,20 @@ class DesktopAssetTests(unittest.TestCase):
         for url in ('http://github.com/a', 'https://token@github.com/a', 'https://localhost/a', 'https://github.com:443/a'):
             with self.assertRaises(ValueError): v.asset_destination(url)
 
-    def make_gargli_fixture(self):
-        self.entry.update(name='gargli', version='0.3.0')
+    def make_gargli_fixture(self, version='0.4.0'):
+        self.entry.update(name='gargli', version=version)
         self.entry['source']['path'] = 'plugins/gargli'
-        self.asset.update(manifest_name='gargli', version='0.3.0')
+        self.asset.update(manifest_name='gargli', version=version)
         self.plugin = self.root/'plugins/gargli'
         self.plugin.mkdir(parents=True)
         (self.plugin/'plugin.json').write_text(json.dumps({'license': 'Apache-2.0'}))
-        self.manifest.update(name='gargli', version='0.3.0', license='Apache-2.0',
+        self.manifest.update(name='gargli', version=version, license='Apache-2.0',
                              user_config={'config': {'type': 'file', 'required': True}})
         self.manifest['server']['mcp_config']['args'] = [
             '-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
         self.payload = {}
-        for member, source in v.GARGLI_DESKTOP_SOURCES.items():
+        sources = v.GARGLI_030_DESKTOP_SOURCES if version == '0.3.0' else v.GARGLI_DESKTOP_SOURCES
+        for member, source in sources.items():
             data = json.dumps(self.manifest).encode() if member == 'manifest.json' else member.encode()
             path = self.root/source
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -118,13 +119,25 @@ class DesktopAssetTests(unittest.TestCase):
 
     def test_gargli_self_contained_bundle_is_bound_to_pinned_product_commit(self):
         self.make_gargli_fixture()
+        self.assertEqual(len(self.payload), 20)
+        self.assertEqual(set(self.payload) - set(v.GARGLI_030_DESKTOP_SOURCES), {
+            'gargli/checkpoints.py', 'gargli/codex_hook.py', 'gargli/guidance.py',
+            'gargli/png.py', 'gargli/progress.py', 'gargli/visual.py'
+        })
         v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
-        for name in ('gargli/service.py', 'assets/icon.png', 'NOTICE', 'untracked.py'):
+        for name in ('gargli/service.py', 'gargli/guidance.py', 'gargli/visual.py', 'assets/icon.png', 'NOTICE', 'untracked.py'):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 v.inspect_desktop(self.archive({name: b'changed'}), self.root, self.entry, self.pin)
-        self.payload.pop('gargli/mcp_tools.py')
+        self.payload.pop('gargli/progress.py')
         with self.assertRaises(ValueError):
             v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+
+    def test_previous_gargli_bundle_keeps_its_original_inventory(self):
+        self.make_gargli_fixture(version='0.3.0')
+        self.assertEqual(len(self.payload), 14)
+        v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+        with self.assertRaises(ValueError):
+            v.inspect_desktop(self.archive({'gargli/guidance.py': b'extra'}), self.root, self.entry, self.pin)
 
     def test_gargli_config_must_be_explicit_even_when_source_matches_bundle(self):
         self.make_gargli_fixture()
