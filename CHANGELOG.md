@@ -3,6 +3,7 @@
 ## 2026-12-01 — Vero MCP
 
 - Renamed the marketplace to `vero-mcp` and updated installation commands, metadata and documentation.
+- Pinned Gargli 0.4.0 to the product commit with updated launcher diagnostics and setup guidance for the new catalog.
 - Preserved the user-provided banner asset and commented out its README display.
 
 ## Gargli 0.4.0

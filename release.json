@@ -37,7 +37,7 @@
       "plugin_version": "0.4.0",
       "source_url": "https://github.com/seadonggyun4/Gargli.git",
       "source_path": "plugins/gargli",
-      "source_sha": "305e9e0e18b92b5a5eff47c9d4e700e9b281fa2a",
+      "source_sha": "4d92dd94513aa8f93366995c3613f0a2a5b4d03d",
       "source_file_sha256": {
         "plugins/gargli/.claude-plugin/plugin.json": "d186e57c9435c857cc6d8cc587a66086884372ee20bede47f33151779d448bd0",
         "plugins/gargli/.codex-plugin/plugin.json": "0a89272f5ff0622d517df1782867c57ce55b28c93f61d811a1501fc4a0afb93d",
@@ -48,8 +48,8 @@
         "plugins/gargli/mcp.json": "703ec496ba2fb985a33e32903161a3f71538ab46383e899addd5c880913013d1",
         "plugins/gargli/plugin.json": "0bae6fad30eb0fd5f97194f8a70ffcfb064416d75519f6afdb46f5587126c310",
         "plugins/gargli/pyproject.toml": "f2bc8c56dfdc2e728a6ead603bce62640eea852486ce3facbe5ed29a3266f406",
-        "plugins/gargli/scripts/launcher.py": "17bb1da0ff7d6e1d017aada02dd8f011a563f0b3c6e26181c80585eaee633df2",
-        "plugins/gargli/skills/gargli-setup/SKILL.md": "c24c6434acce97e9ec1c23a3ba6054a4f9af1c1eae0cb7a702826d5c97869fe6",
+        "plugins/gargli/scripts/launcher.py": "dd2026f06c3f7abe67526dda4f929f037cd0dc2ebc67e364a38c0beba7762a71",
+        "plugins/gargli/skills/gargli-setup/SKILL.md": "085b05189a843c2d38c3ff7463c49ed0832016da181bfb9e8684a98e2fc66e2a",
         "plugins/gargli/uv.lock": "87a695afbf3df0dcb40b0292214050e2af52c0a9cd0f2d834637368d8be313e6"
       },
       "desktop_asset": {
