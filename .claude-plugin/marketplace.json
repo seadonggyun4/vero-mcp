@@ -83,11 +83,11 @@
         "url": "https://github.com/seadonggyun4/Gargli.git",
         "path": "plugins/gargli",
         "ref": "main",
-        "sha": "4d92dd94513aa8f93366995c3613f0a2a5b4d03d"
+        "sha": "cc2378c8872729280134a9568c316c1e874fbc23"
       },
       "strict": true,
       "homepage": "https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "repository": "https://github.com/seadonggyun4/Gargli",
       "license": "Apache-2.0",
       "category": "development",

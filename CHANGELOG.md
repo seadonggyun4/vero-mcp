@@ -1,5 +1,10 @@
 # Changelog
 
+## Gargli 0.5.0
+
+- Pinned the operator-controlled per-task check time budget release in both client catalogs and the Desktop bundle inventory.
+- Updated Korean and English installation and update guidance.
+
 ## 2026-12-01 — Vero MCP
 
 - Renamed the marketplace to `vero-mcp` and updated installation commands, metadata and documentation.

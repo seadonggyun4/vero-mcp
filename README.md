@@ -49,7 +49,7 @@ Codex CLI의 plugin marketplace 명령을 지원하는 버전이 필요합니다
 
 Gargli는 Git, uv, Python 3.11 이상이 필요합니다. 설치 후 `gargli-setup`에서 검토한 프로젝트의 `gargli.json`을 선택하고 연결을 갱신하세요. 설정에는 테스트 명령과 작업 범위가 들어 있습니다. 대화에서 `gargli_register`(체크리스트 등록), `gargli_submit`(검수), `gargli_status`(결과 조회)를 사용할 수 있습니다.
 
-Codex에서 Gargli를 업데이트하려면 `codex plugin marketplace upgrade vero-mcp` 다음에 `codex plugin add gargli@vero-mcp`을 실행하세요. 0.4.0에서는 화면 검사가 제공한 차이 영역과 유지해야 할 통과 항목을 에이전트가 같은 대화에서 받을 수 있습니다. [수정·재검수 안내](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md#read-a-repair-response)
+Codex에서 Gargli를 업데이트하려면 `codex plugin marketplace upgrade vero-mcp` 다음에 `codex plugin add gargli@vero-mcp`을 실행하세요. 0.5.0에서는 운영자가 작업별 검사 시간 예산을 조정할 수 있습니다. 화면 검사 차이 영역과 유지해야 할 통과 항목도 같은 대화에서 확인할 수 있습니다. [수정·재검수 안내](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md#read-a-repair-response)
 
 Truthound는 카탈로그 갱신 후 이미 사용하는 프로파일만 업데이트하세요. Claude Code는 `claude plugin update truthound@vero-mcp` 또는 `claude plugin update truthound-core@vero-mcp`, Codex는 `codex plugin add truthound@vero-mcp` 또는 `codex plugin add truthound-core@vero-mcp`을 실행합니다. 클라이언트를 재시작하거나 재연결한 뒤 설치 버전·도구 목록·승인된 합성 파일 호출을 확인합니다. 기존 데이터 권한은 유지합니다.
 
@@ -59,7 +59,7 @@ Truthound 설치 후 해당 프로파일의 setup 스킬에서 접근할 디렉�
 
 Claude Code 플러그인과 별도 설치입니다. [Truthound 3.3.4 릴리스](https://github.com/seadonggyun4/Truthound/releases/tag/v3.3.4)에서 Local은 `truthound-3.3.4.mcpb`, Core는 `truthound-3.3.4-core.mcpb`를 받아 Desktop으로 열고, 계속 유지할 데이터 폴더만 승인하세요. 두 확장은 서로 다른 ID와 아이콘을 사용해 함께 설치할 수 있습니다. 업데이트 뒤 Desktop을 재시작하고 도구 목록과 승인한 합성 파일 호출을 확인하세요. 기존 Codex·Claude Code 설치를 제거하지 않습니다.
 
-Gargli는 [0.4.0 Desktop 확장](https://github.com/seadonggyun4/Gargli/releases/download/v0.4.0/gargli-0.4.0.mcpb)을 열고 검토한 `gargli.json` 파일 하나를 선택하세요. macOS와 Python 3.11 이상이 필요합니다. 코드 수정은 에이전트의 별도 편집 도구가 담당합니다.
+Gargli는 [0.5.0 Desktop 확장](https://github.com/seadonggyun4/Gargli/releases/download/v0.5.0/gargli-0.5.0.mcpb)을 열고 검토한 `gargli.json` 파일 하나를 선택하세요. macOS와 Python 3.11 이상이 필요합니다. 코드 수정은 에이전트의 별도 편집 도구가 담당합니다.
 
 ## Repository scope
 
