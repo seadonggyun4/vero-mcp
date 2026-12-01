@@ -1,5 +1,10 @@
 # Changelog
 
+## Gargli 0.6.0
+
+- Updated both client catalogs and the Claude Desktop download for Gargli’s layout diagnostics and bounded continuation of mixed repair results.
+- Verify the Python diagnostics module and browser probe against the release commit.
+
 ## Gargli 0.5.0
 
 - Pinned the operator-controlled per-task check time budget release in both client catalogs and the Desktop bundle inventory.

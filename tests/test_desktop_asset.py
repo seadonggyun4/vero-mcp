@@ -107,7 +107,7 @@ class DesktopAssetTests(unittest.TestCase):
         self.manifest['server']['mcp_config']['args'] = [
             '-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
         self.payload = {}
-        sources = v.GARGLI_030_DESKTOP_SOURCES if version == '0.3.0' else v.GARGLI_DESKTOP_SOURCES
+        sources = v.gargli_desktop_sources(version)
         for member, source in sources.items():
             data = json.dumps(self.manifest).encode() if member == 'manifest.json' else member.encode()
             path = self.root/source
@@ -131,6 +131,27 @@ class DesktopAssetTests(unittest.TestCase):
         self.payload.pop('gargli/progress.py')
         with self.assertRaises(ValueError):
             v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+
+    def test_gargli_layout_diagnostics_match_pinned_python_and_browser_sources(self):
+        self.make_gargli_fixture(version='0.6.0')
+        self.assertEqual(len(self.payload), 22)
+        files = {'gargli/layout.py', 'gargli/layout_probe.cjs'}
+        self.assertEqual(set(self.payload) - set(v.GARGLI_040_DESKTOP_SOURCES), files)
+        v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+        for name in files:
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'source file mismatch'):
+                v.inspect_desktop(self.archive({name: b'changed'}), self.root, self.entry, self.pin)
+            original = self.payload.pop(name)
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'archive inventory'):
+                v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+            self.payload[name] = original
+
+    def test_050_bundle_keeps_its_original_inventory(self):
+        self.make_gargli_fixture(version='0.5.0')
+        self.assertEqual(len(self.payload), 20)
+        v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+        with self.assertRaisesRegex(ValueError, 'archive inventory'):
+            v.inspect_desktop(self.archive({'gargli/layout_probe.cjs': b'extra'}), self.root, self.entry, self.pin)
 
     def test_previous_gargli_bundle_keeps_its_original_inventory(self):
         self.make_gargli_fixture(version='0.3.0')

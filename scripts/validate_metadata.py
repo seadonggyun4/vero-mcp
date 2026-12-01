@@ -27,12 +27,25 @@ GARGLI_030_DESKTOP_SOURCES = {
         '__init__', '__main__', 'adapters', 'browser', 'history', 'inputs', 'mcp', 'mcp_tools', 'service'
     )},
 }
-GARGLI_DESKTOP_SOURCES = {
+GARGLI_040_DESKTOP_SOURCES = {
     **GARGLI_030_DESKTOP_SOURCES,
     **{f'gargli/{module}.py': f'gargli/{module}.py' for module in (
         'checkpoints', 'codex_hook', 'guidance', 'png', 'progress', 'visual'
     )},
 }
+GARGLI_DESKTOP_SOURCES = {
+    **GARGLI_040_DESKTOP_SOURCES,
+    'gargli/layout.py': 'gargli/layout.py',
+    'gargli/layout_probe.cjs': 'gargli/layout_probe.cjs',
+}
+
+
+def gargli_desktop_sources(version):
+    if version == '0.3.0':
+        return GARGLI_030_DESKTOP_SOURCES
+    if version in ('0.4.0', '0.5.0'):
+        return GARGLI_040_DESKTOP_SOURCES
+    return GARGLI_DESKTOP_SOURCES
 
 
 def require(condition, message):
@@ -88,7 +101,7 @@ def inspect_desktop(data, root, entry, pin):
     require(asset is not None, 'Desktop asset pin required')
     require(len(data) <= ASSET_LIMIT and hashlib.sha256(data).hexdigest() == asset['sha256'], 'Desktop artifact hash/size mismatch')
     gargli = entry.get('name') == 'gargli'
-    gargli_sources = GARGLI_030_DESKTOP_SOURCES if asset['version'] == '0.3.0' else GARGLI_DESKTOP_SOURCES
+    gargli_sources = gargli_desktop_sources(asset['version']) if gargli else {}
     expected = set(gargli_sources) if gargli else DESKTOP_FILES
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         entries = archive.infolist()

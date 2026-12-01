@@ -34,28 +34,28 @@
       }
     },
     "gargli": {
-      "plugin_version": "0.5.0",
+      "plugin_version": "0.6.0",
       "source_url": "https://github.com/seadonggyun4/Gargli.git",
       "source_path": "plugins/gargli",
-      "source_sha": "cc2378c8872729280134a9568c316c1e874fbc23",
+      "source_sha": "b4aa3661e0d608fa4d75d3fd17f1c28bc0b814c9",
       "source_file_sha256": {
-        "plugins/gargli/.claude-plugin/plugin.json": "d0330cb20beaeb74a04478113447979a77fbe5a269e4d4ba6d43f00378d3baf0",
-        "plugins/gargli/.codex-plugin/plugin.json": "194ed6db5b33ec5dfecad811298ba1ec55b52aa73389b44f31a3a6e8f4250fe0",
+        "plugins/gargli/.claude-plugin/plugin.json": "3169bbde5fba844c521badb377230be169e5684c342f0eaffdd1006c4b11679f",
+        "plugins/gargli/.codex-plugin/plugin.json": "acbd3ff1ecfebf3fa6cb539cfc8fc263669488aa095effcc2deb13ad786940a4",
         "plugins/gargli/.mcp.json": "36d2ebbb457d9de2a38a77a396a9f022c6308801ea544a7e881c4d74d1e83705",
         "plugins/gargli/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
         "plugins/gargli/NOTICE": "eff7e4334b999c794e84e1bc88f58ef26fd062aced1b7aa5b1fe09737dbe1b4a",
         "plugins/gargli/assets/icon.png": "c34314ad95d97656b6f13f6ecb4eb94ee3043f3a2ef60f2e2395d4a700b67b0f",
         "plugins/gargli/mcp.json": "703ec496ba2fb985a33e32903161a3f71538ab46383e899addd5c880913013d1",
-        "plugins/gargli/plugin.json": "b2e7da9d3612824e50bef8e2ab0abc33994115f0b766c1d2705f9398a6fee323",
-        "plugins/gargli/pyproject.toml": "3ecb95c942b93ff72bef99a27a5badbf7f57b75d2313111927bd5f446aed950d",
+        "plugins/gargli/plugin.json": "1fe230235794759f938595527876d1ff696cec381d13c1cb86e67a6b2a547ade",
+        "plugins/gargli/pyproject.toml": "6f6b82a3deaa76c305baa22f8215743761f3ba4403221d47bce49c59c03a1097",
         "plugins/gargli/scripts/launcher.py": "dd2026f06c3f7abe67526dda4f929f037cd0dc2ebc67e364a38c0beba7762a71",
         "plugins/gargli/skills/gargli-setup/SKILL.md": "085b05189a843c2d38c3ff7463c49ed0832016da181bfb9e8684a98e2fc66e2a",
-        "plugins/gargli/uv.lock": "2da491bdf43d118f628ce362665c27d7ec2bc7489d112792269c5a67dbbe1c18"
+        "plugins/gargli/uv.lock": "a2a0fd2535cdef6926a706bfc97d6063e4351d6919b927314c2786e8f0b32b29"
       },
       "desktop_asset": {
-        "url": "https://github.com/seadonggyun4/Gargli/releases/download/v0.5.0/gargli-0.5.0.mcpb",
-        "sha256": "f2bb04281463dc4c699780145b04568be5653fdc6e6f20743e7f927434f242d0",
-        "version": "0.5.0",
+        "url": "https://github.com/seadonggyun4/Gargli/releases/download/v0.6.0/gargli-0.6.0.mcpb",
+        "sha256": "fa04c480e722527765a079caebf68fc9005f52d42cc5dece37b214b6c0224486",
+        "version": "0.6.0",
         "manifest_name": "gargli"
       }
     }
