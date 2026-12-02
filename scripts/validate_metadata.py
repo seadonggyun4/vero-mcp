@@ -33,10 +33,16 @@ GARGLI_040_DESKTOP_SOURCES = {
         'checkpoints', 'codex_hook', 'guidance', 'png', 'progress', 'visual'
     )},
 }
-GARGLI_DESKTOP_SOURCES = {
+GARGLI_060_DESKTOP_SOURCES = {
     **GARGLI_040_DESKTOP_SOURCES,
     'gargli/layout.py': 'gargli/layout.py',
     'gargli/layout_probe.cjs': 'gargli/layout_probe.cjs',
+}
+GARGLI_DESKTOP_SOURCES = {
+    **GARGLI_060_DESKTOP_SOURCES,
+    'gargli/compose.py': 'gargli/compose.py',
+    'gargli/deployment.py': 'gargli/deployment.py',
+    'gargli/preflight.py': 'gargli/preflight.py',
 }
 
 
@@ -45,6 +51,8 @@ def gargli_desktop_sources(version):
         return GARGLI_030_DESKTOP_SOURCES
     if version in ('0.4.0', '0.5.0'):
         return GARGLI_040_DESKTOP_SOURCES
+    if version in ('0.6.0', '0.7.0'):
+        return GARGLI_060_DESKTOP_SOURCES
     return GARGLI_DESKTOP_SOURCES
 
 

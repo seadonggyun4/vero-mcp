@@ -1,5 +1,10 @@
 # Changelog
 
+## Gargli 0.8.0
+
+- Updated both client catalogs and the Desktop bundle for build and deployment identity records, local Docker Compose checks and read-only checklist preflight.
+- Verified the Compose, deployment and preflight modules against the release commit and retained the earlier bundle inventories.
+
 ## Gargli 0.7.0
 
 - Updated the Codex and Claude catalog entries and the Desktop bundle for external service checks that verify deployment identity before and after each checker run.

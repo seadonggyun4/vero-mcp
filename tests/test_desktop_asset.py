@@ -137,6 +137,16 @@ class DesktopAssetTests(unittest.TestCase):
         self.assertEqual(len(self.payload), 22)
         files = {'gargli/layout.py', 'gargli/layout_probe.cjs'}
         self.assertEqual(set(self.payload) - set(v.GARGLI_040_DESKTOP_SOURCES), files)
+        self.check_pinned_members(files)
+
+    def test_compose_deployment_and_preflight_match_the_pinned_product_sources(self):
+        self.make_gargli_fixture(version='0.8.0')
+        self.assertEqual(len(self.payload), 25)
+        files = {'gargli/compose.py', 'gargli/deployment.py', 'gargli/preflight.py'}
+        self.assertEqual(set(self.payload) - set(v.GARGLI_060_DESKTOP_SOURCES), files)
+        self.check_pinned_members(files)
+
+    def check_pinned_members(self, files):
         v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
         for name in files:
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'source file mismatch'):
@@ -145,6 +155,14 @@ class DesktopAssetTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'archive inventory'):
                 v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
             self.payload[name] = original
+
+    def test_070_bundle_keeps_its_original_inventory(self):
+        self.make_gargli_fixture(version='0.7.0')
+        self.assertEqual(len(self.payload), 22)
+        v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)
+        for name in ('gargli/compose.py', 'gargli/deployment.py', 'gargli/preflight.py'):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'archive inventory'):
+                v.inspect_desktop(self.archive({name: b'extra'}), self.root, self.entry, self.pin)
 
     def test_050_bundle_keeps_its_original_inventory(self):
         self.make_gargli_fixture(version='0.5.0')
