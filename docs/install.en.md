@@ -21,7 +21,7 @@ codex plugin add gargli@vero-mcp
 
 Gargli requires Git, uv and Python 3.11 or later. Use `gargli-setup` to select the reviewed configuration, then reconnect. The three tools are `gargli_register` (checklist), `gargli_submit` (run the configured checks) and `gargli_status` (result).
 
-To update Gargli on Codex, run `codex plugin marketplace upgrade vero-mcp` followed by `codex plugin add gargli@vero-mcp`. With 0.6.0, an agent can use a visual checker’s measurements of element size, line wrapping and alignment to locate a layout failure and see which passing cases to preserve. [Using repair guidance](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md#read-a-repair-response)
+To update Gargli on Codex, run `codex plugin marketplace upgrade vero-mcp` followed by `codex plugin add gargli@vero-mcp`. With 0.7.0, Gargli verifies the deployment and source snapshot before and after an external service check. Only cases observed on that deployment receive a product verdict. [Configure an external service check](https://github.com/seadonggyun4/Gargli/blob/main/docs/qa.md#verify-an-external-deployment)
 
 ## Claude Code
 
@@ -38,6 +38,6 @@ Truthound requires Git and a plugin-capable client. Truthound needs uv and Pytho
 
 This is separate from Claude Code. Download `truthound-3.3.4.mcpb` for Local or `truthound-3.3.4-core.mcpb` for Core from the [Truthound 3.3.4 release](https://github.com/seadonggyun4/Truthound/releases/tag/v3.3.4) and open it in Desktop, then approve an existing persistent data directory. The two extensions have distinct IDs and compact icons. Restart Desktop after updating and verify both the tool list and an actual synthetic-data call. Keep Codex and Claude Code installed.
 
-For Gargli, open the [0.6.0 Desktop extension](https://github.com/seadonggyun4/Gargli/releases/download/v0.6.0/gargli-0.6.0.mcpb) and choose the reviewed `gargli.json` file. The bundle requires macOS and Python 3.11 or later. The agent needs its own editing tools to repair code.
+For Gargli, open the [0.7.0 Desktop extension](https://github.com/seadonggyun4/Gargli/releases/download/v0.7.0/gargli-0.7.0.mcpb) and choose the reviewed `gargli.json` file. The bundle requires macOS and Python 3.11 or later. The agent needs its own editing tools to repair code.
 
 Installing Truthound alone grants no data access. Existing permissions must not be expanded during an update. Workspace writes, operator control and sensitive results require separate approval. PII findings are sampled estimates; full Core parity through MCP is not verified. See the [product guide](https://www.truthound-docs.tech/en/guides/mcp/) for permissions and limitations.

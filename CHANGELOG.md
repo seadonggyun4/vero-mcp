@@ -1,5 +1,9 @@
 # Changelog
 
+## Gargli 0.7.0
+
+- Updated the Codex and Claude catalog entries and the Desktop bundle for external service checks that verify deployment identity before and after each checker run.
+
 ## Gargli 0.6.0
 
 - Updated both client catalogs and the Claude Desktop download for Gargli’s layout diagnostics and bounded continuation of mixed repair results.
