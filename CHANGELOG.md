@@ -1,5 +1,10 @@
 # Changelog
 
+## Gargli 0.10.0
+
+- Updated catalog sources for operator-reviewed deployed Chromium checks using the required design IDs.
+- Pinned the 45-file Desktop inventory while preserving the 0.9.0 verification contract.
+
 ## Gargli 0.9.0
 
 - Updated catalog sources for HTML design comparisons, accessible control behavior and repair evidence.
