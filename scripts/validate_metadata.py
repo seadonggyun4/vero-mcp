@@ -38,11 +38,24 @@ GARGLI_060_DESKTOP_SOURCES = {
     'gargli/layout.py': 'gargli/layout.py',
     'gargli/layout_probe.cjs': 'gargli/layout_probe.cjs',
 }
-GARGLI_DESKTOP_SOURCES = {
+GARGLI_080_DESKTOP_SOURCES = {
     **GARGLI_060_DESKTOP_SOURCES,
     'gargli/compose.py': 'gargli/compose.py',
     'gargli/deployment.py': 'gargli/deployment.py',
     'gargli/preflight.py': 'gargli/preflight.py',
+}
+
+
+GARGLI_DESKTOP_SOURCES = {
+    **GARGLI_080_DESKTOP_SOURCES,
+    **{f'gargli/{module}.py': f'gargli/{module}.py' for module in (
+        'design_axes', 'design_browser', 'design_controls', 'design_inventory',
+        'design_previews', 'design_runner', 'design_scope', 'design_stability',
+        'design_styles', 'design_surfaces', 'design_toggles', 'design_worker',
+        'relocation', 'repair_crops', 'repair_observation', 'repair_priority'
+    )},
+    'gargli/design_count_probe.js': 'gargli/design_count_probe.js',
+    'gargli/design_toggle_probe.js': 'gargli/design_toggle_probe.js',
 }
 
 
@@ -53,6 +66,9 @@ def gargli_desktop_sources(version):
         return GARGLI_040_DESKTOP_SOURCES
     if version in ('0.6.0', '0.7.0'):
         return GARGLI_060_DESKTOP_SOURCES
+    if version == '0.8.0':
+        return GARGLI_080_DESKTOP_SOURCES
+    require(version == '0.9.0', 'Unsupported Gargli Desktop version')
     return GARGLI_DESKTOP_SOURCES
 
 
@@ -138,15 +154,24 @@ def inspect_desktop(data, root, entry, pin):
     if gargli:
         require(asset['manifest_name'] == 'gargli' and manifest['license'] == 'Apache-2.0',
                 'Unexpected Gargli identity or license')
+        design = asset['version'] == '0.9.0'
+        args = ['-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
+        if design:
+            args.append('--design-environment=${user_config.design_environment}')
         require(manifest.get('server') == {
             'type': 'python', 'entry_point': 'scripts/launcher.py', 'mcp_config': {
                 'command': 'python3',
-                'args': ['-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
+                'args': args
             }}, 'Unexpected Gargli Desktop launcher declaration')
         config = manifest.get('user_config', {})
-        require(set(config) == {'config'} and config['config'].get('type') == 'file'
+        require(set(config) == ({'config', 'design_environment'} if design else {'config'}) and config['config'].get('type') == 'file'
                 and config['config'].get('required') is True and 'default' not in config['config']
                 and not config['config'].get('multiple'), 'Explicit Gargli config required')
+        if design:
+            environment = config['design_environment']
+            require(environment.get('type') == 'directory' and environment.get('required') is False
+                    and 'default' not in environment and not environment.get('multiple'),
+                    'Explicit optional design environment required')
         return
     require(manifest.get('server') == {'type': 'python', 'entry_point': 'scripts/launcher.py', 'mcp_config': {'command': 'python3', 'args': ['-I', '-B', '${__dirname}/scripts/launcher.py', 'serve', '--client', 'claude-desktop', '--state', '${user_config.state}']}}, 'Unexpected Desktop launcher declaration')
     config = manifest.get('user_config', {})

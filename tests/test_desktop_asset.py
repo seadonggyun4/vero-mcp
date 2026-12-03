@@ -106,6 +106,9 @@ class DesktopAssetTests(unittest.TestCase):
                              user_config={'config': {'type': 'file', 'required': True}})
         self.manifest['server']['mcp_config']['args'] = [
             '-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
+        if version == '0.9.0':
+            self.manifest['server']['mcp_config']['args'].append('--design-environment=${user_config.design_environment}')
+            self.manifest['user_config']['design_environment'] = {'type': 'directory', 'required': False}
         self.payload = {}
         sources = v.gargli_desktop_sources(version)
         for member, source in sources.items():
@@ -145,6 +148,19 @@ class DesktopAssetTests(unittest.TestCase):
         files = {'gargli/compose.py', 'gargli/deployment.py', 'gargli/preflight.py'}
         self.assertEqual(set(self.payload) - set(v.GARGLI_060_DESKTOP_SOURCES), files)
         self.check_pinned_members(files)
+
+    def test_design_bundle_pins_all_added_sources_and_explicit_environment(self):
+        self.make_gargli_fixture(version='0.9.0')
+        self.assertEqual(len(self.payload), 43)
+        self.check_pinned_members(set(v.GARGLI_DESKTOP_SOURCES) - set(v.GARGLI_080_DESKTOP_SOURCES))
+        for change in ({'default': '/tmp/env'}, {'required': True}, {'type': 'file'}, {'multiple': True}):
+            with self.subTest(change=change):
+                manifest = copy.deepcopy(self.manifest)
+                manifest['user_config']['design_environment'].update(change)
+                data = json.dumps(manifest).encode()
+                (self.root/'packaging/desktop/manifest.json').write_bytes(data)
+                with self.assertRaises(ValueError):
+                    v.inspect_desktop(self.archive({'manifest.json': data}), self.root, self.entry, self.pin)
 
     def check_pinned_members(self, files):
         v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)

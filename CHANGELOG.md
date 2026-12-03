@@ -1,5 +1,10 @@
 # Changelog
 
+## Gargli 0.9.0
+
+- Updated catalog sources for HTML design comparisons, accessible control behavior and repair evidence.
+- Updated Korean and English installation guidance for Chromium design checks.
+
 ## Gargli 0.8.0
 
 - Updated both client catalogs and the Desktop bundle for build and deployment identity records, local Docker Compose checks and read-only checklist preflight.
