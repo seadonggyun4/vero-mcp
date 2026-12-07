@@ -1,5 +1,10 @@
 # Changelog
 
+## Gargli 0.11.0
+
+- Pinned required screen, keyboard and A4 state coverage for visual requirements, with missing states recorded as unverified.
+- Added the 47-file Desktop inventory while retaining earlier release validation.
+
 ## Gargli 0.10.0
 
 - Updated catalog sources for operator-reviewed deployed Chromium checks using the required design IDs.

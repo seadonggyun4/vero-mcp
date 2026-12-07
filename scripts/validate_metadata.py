@@ -59,10 +59,17 @@ GARGLI_090_DESKTOP_SOURCES = {
 }
 
 
-GARGLI_DESKTOP_SOURCES = {
+GARGLI_0100_DESKTOP_SOURCES = {
     **GARGLI_090_DESKTOP_SOURCES,
     'gargli/design_live.py': 'gargli/design_live.py',
     'gargli/design_external.py': 'gargli/design_external.py',
+}
+
+
+GARGLI_DESKTOP_SOURCES = {
+    **GARGLI_0100_DESKTOP_SOURCES,
+    'gargli/design_content.py': 'gargli/design_content.py',
+    'gargli/design_states.py': 'gargli/design_states.py',
 }
 
 
@@ -77,7 +84,9 @@ def gargli_desktop_sources(version):
         return GARGLI_080_DESKTOP_SOURCES
     if version == '0.9.0':
         return GARGLI_090_DESKTOP_SOURCES
-    require(version == '0.10.0', 'Unsupported Gargli Desktop version')
+    if version == '0.10.0':
+        return GARGLI_0100_DESKTOP_SOURCES
+    require(version == '0.11.0', 'Unsupported Gargli Desktop version')
     return GARGLI_DESKTOP_SOURCES
 
 
@@ -163,7 +172,7 @@ def inspect_desktop(data, root, entry, pin):
     if gargli:
         require(asset['manifest_name'] == 'gargli' and manifest['license'] == 'Apache-2.0',
                 'Unexpected Gargli identity or license')
-        design = asset['version'] in ('0.9.0', '0.10.0')
+        design = asset['version'] in ('0.9.0', '0.10.0', '0.11.0')
         args = ['-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
         if design:
             args.append('--design-environment=${user_config.design_environment}')
