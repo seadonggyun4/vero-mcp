@@ -2,7 +2,7 @@
 
 Start at the [Vero MCP installation entry](../README.md#install). For Truthound, choose Local for nulls, duplicates, aggregate profiling and sampled PII, or Core for additional validation, schema, drift and masking workflows.
 
-Gargli runs a project’s existing test commands against an agent-submitted checklist. Choose an operator-reviewed `gargli.json` that defines the commands and their scope. [Gargli configuration and tools](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md)
+Gargli is a QA engine for AI coding agents. It checks the implementation against the design and product brief, then rechecks the agent’s fixes against the same criteria. Choose an operator-reviewed `gargli.json` that defines the commands and their scope. [Gargli configuration and tools](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md)
 
 Add the marketplace once per client and run the install command for the product you want.
 

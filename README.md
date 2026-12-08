@@ -13,7 +13,7 @@ MCP 플러그인을 등록하고 검증된 소스로 설치하는 Claude Code·C
 | --- | --- | --- |
 | Truthound Local | 승인된 로컬 CSV·Parquet의 결측·중복 검사, 프로파일링, 개인정보 표본 탐지 | [공식 MCP 안내](https://www.truthound-docs.tech/guides/mcp/) |
 | Truthound Core | 명시적 검증·프로파일링·PII 및 드리프트·마스킹·스키마 작업. MCP 지원 범위는 부분적입니다 | [Core 설치·권한](https://www.truthound-docs.tech/guides/mcp/#core-installation) |
-| Gargli | 프로젝트의 기존 테스트로 체크리스트를 검수하고 항목별 결과와 수정 근거를 반환합니다 | [QA 설정·도구](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md) |
+| Gargli | AI 코딩 에이전트의 QA 엔진. 구현한 화면과 동작을 시안·기획과 대조하고, 에이전트의 수정 결과를 같은 기준으로 다시 검수합니다 | [QA 설정·도구](https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md) |
 
 <!-- MCP release maintenance: Always update the Vero MCP Local/Core plugin pins and locks, synchronize English/Korean installation docs, pass required CI, publish, and verify actual client updates. Vero MCP is the sole user-facing installation entry point, including Claude Desktop bundle links. MCP 변경 후 플러그인 반영·한영 문서 정리·검증·배포·실제 업데이트 설치를 모두 완료한다. -->
 

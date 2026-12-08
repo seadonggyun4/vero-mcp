@@ -73,7 +73,7 @@
     {
       "name": "gargli",
       "displayName": "Gargli",
-      "description": "Run a project’s existing tests against a checklist. Register checks, submit the current snapshot and inspect case-level results. The operator selects the QA configuration.",
+      "description": "A QA engine for AI coding agents. Gargli checks the implementation against the design and product brief, then rechecks the agent’s fixes against the same criteria.",
       "author": {
         "name": "Donggyun Seo",
         "url": "https://github.com/seadonggyun4"
@@ -83,7 +83,7 @@
         "url": "https://github.com/seadonggyun4/Gargli.git",
         "path": "plugins/gargli",
         "ref": "main",
-        "sha": "4701ecee6b220a581f3b1efa108d5ec2d9c2416d"
+        "sha": "75cfd09b6a12f87d8c17da075b86fe169efa0f44"
       },
       "strict": true,
       "homepage": "https://github.com/seadonggyun4/Gargli/blob/main/docs/mcp.md",
