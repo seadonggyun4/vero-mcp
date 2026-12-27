@@ -106,7 +106,7 @@ class DesktopAssetTests(unittest.TestCase):
                              user_config={'config': {'type': 'file', 'required': True}})
         self.manifest['server']['mcp_config']['args'] = [
             '-I', '-B', '${__dirname}/scripts/launcher.py', '--config', '${user_config.config}']
-        if version in ('0.9.0', '0.10.0', '0.11.0'):
+        if version in ('0.9.0', '0.10.0', '0.11.0', '0.12.0'):
             self.manifest['server']['mcp_config']['args'].append('--design-environment=${user_config.design_environment}')
             self.manifest['user_config']['design_environment'] = {'type': 'directory', 'required': False}
         self.payload = {}
@@ -171,6 +171,13 @@ class DesktopAssetTests(unittest.TestCase):
         self.make_gargli_fixture(version='0.11.0')
         self.assertEqual(len(self.payload), 47)
         self.check_pinned_members({'gargli/design_content.py', 'gargli/design_states.py'})
+
+    def test_batched_evidence_bundle_pins_all_new_modules(self):
+        self.make_gargli_fixture(version='0.12.0')
+        self.assertEqual(len(self.payload), 64)
+        added = set(v.GARGLI_DESKTOP_SOURCES) - set(v.GARGLI_0110_DESKTOP_SOURCES)
+        self.assertEqual(len(added), 17)
+        self.check_pinned_members(added)
 
     def check_pinned_members(self, files):
         v.inspect_desktop(self.archive(), self.root, self.entry, self.pin)

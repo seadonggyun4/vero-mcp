@@ -1,5 +1,10 @@
 # Changelog
 
+## Gargli 0.12.0
+
+- Pinned batched state checks, deployment evidence per service, reviewed keyboard outcomes and independent print tolerances.
+- Verify all 64 Desktop files against the released source, including the host evidence verifier.
+
 ## Gargli 0.11.0
 
 - Pinned required screen, keyboard and A4 state coverage for visual requirements, with missing states recorded as unverified.

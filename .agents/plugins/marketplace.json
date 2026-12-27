@@ -41,7 +41,7 @@
         "url": "https://github.com/seadonggyun4/Gargli.git",
         "path": "./plugins/gargli",
         "ref": "main",
-        "sha": "75cfd09b6a12f87d8c17da075b86fe169efa0f44"
+        "sha": "f7ae2866d6fd9458f8067c30807a3eef342aa6bc"
       },
       "policy": {
         "installation": "AVAILABLE",
